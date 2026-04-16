@@ -1,6 +1,7 @@
 from typing import Annotated, TypedDict, Union
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
+from langchain_groq import ChatGroq
 from langchain_core.messages import BaseMessage, HumanMessage
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
@@ -16,11 +17,13 @@ tool_node = ToolNode(tools)
 class State(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
 
-def create_agent(model_name="gpt-4o", api_key=None, provider="openai"):
+def create_agent(model_name="llama3-70b-8192", api_key=None, provider="groq"):
     if provider == "openai":
         llm = ChatOpenAI(model=model_name, api_key=api_key, streaming=True)
     elif provider == "anthropic":
         llm = ChatAnthropic(model=model_name, api_key=api_key, streaming=True)
+    elif provider == "groq":
+        llm = ChatGroq(model=model_name, groq_api_key=api_key)
     else:
         raise ValueError(f"Unsupported provider: {provider}")
 

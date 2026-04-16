@@ -11,8 +11,12 @@ st.caption("A Cursor-like agent built with LangGraph and Streamlit")
 # Sidebar for configuration
 with st.sidebar:
     st.header("Configuration")
-    provider = st.selectbox("Provider", ["openai", "anthropic"])
-    model = st.text_input("Model", value="gpt-4o" if provider == "openai" else "claude-3-5-sonnet-20240620")
+    provider = st.selectbox("Provider", ["groq", "openai", "anthropic"])
+    default_model = "llama3-70b-8192"
+    if provider == "openai": default_model = "gpt-4o"
+    elif provider == "anthropic": default_model = "claude-3-5-sonnet-20240620"
+    
+    model = st.text_input("Model", value=default_model)
     api_key = st.text_input("API Key", type="password")
     
     if st.button("Clear History"):
