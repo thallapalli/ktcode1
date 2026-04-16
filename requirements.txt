@@ -1,0 +1,14 @@
+langgraph
+langchain
+langchain-openai
+langchain-anthropic
+streamlit
+python-dotenv
+pydantic
+fastapi
+uvicorn
+authlib
+itsdangerous
+httpx
+PyGithub
+python-multipart
